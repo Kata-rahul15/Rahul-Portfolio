@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { personalInfo } from '../data/portfolioData';
 
 const Contact = () => {
   const ref = useRef(null);
