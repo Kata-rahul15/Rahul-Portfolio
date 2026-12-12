@@ -53,7 +53,7 @@ export default function Hero({
 
   const floating = [
     { text: education[0].score, sub: 'B.Tech CSE · VBIT', pos: 'left-[2%] top-[28%]', depth: 1 },
-    { text: 'TalentPrep AI', sub: '4 Spring Boot Microservices', pos: 'right-[2%] top-[18%]', depth: -1 },
+    { text: 'TalentPrep AI', sub: '5 Spring Boot Services', pos: 'right-[2%] top-[18%]', depth: -1 },
     { text: 'Java 17 · Kafka · Redis', sub: 'Core Backend Stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
   ];
 

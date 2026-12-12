@@ -136,6 +136,19 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
             <rect x="18" y="128" width="152" height="28" rx="8" strokeWidth="1.6" strokeOpacity="0.6" />
           </g>
         )}
+
+        {project.motif === 'billing' && (
+          <g transform="translate(194 42)" fill="none" stroke={a}>
+            <rect x="8" y="14" width="136" height="84" rx="11" strokeWidth="2" strokeOpacity="0.85" fill={a} fillOpacity="0.08" />
+            <line x1="8" x2="144" y1="38" y2="38" strokeWidth="2" strokeOpacity="0.65" />
+            <rect x="24" y="54" width="38" height="22" rx="4" strokeWidth="1.8" strokeOpacity="0.85" />
+            <line x1="76" x2="128" y1="60" y2="60" strokeWidth="2.4" strokeOpacity="0.7" strokeLinecap="round" />
+            <line x1="76" x2="112" y1="73" y2="73" strokeWidth="2" strokeOpacity="0.45" strokeLinecap="round" />
+            <rect x="22" y="114" width="32" height="36" rx="5" strokeWidth="1.6" strokeOpacity="0.55" />
+            <rect x="62" y="106" width="32" height="44" rx="5" strokeWidth="1.8" strokeOpacity="0.75" fill={a} fillOpacity="0.12" />
+            <rect x="102" y="96" width="32" height="54" rx="5" strokeWidth="2" strokeOpacity="0.9" fill={a} fillOpacity="0.18" />
+          </g>
+        )}
       </svg>
     </PosterBackdrop>
   );

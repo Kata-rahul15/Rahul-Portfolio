@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { projects, type Project } from '../data/portfolio';
+import { projects, type Project, type ProjectScreen } from '../data/portfolio';
 import { useScrollLock } from '../hooks/smoothScroll';
 import { EASE, Magnetic } from './fx';
 import { ProjectArt } from './Poster';
@@ -179,17 +179,52 @@ export default function ProjectModal({
               </div>
             </motion.section>
 
-            {/* optional product / architecture screenshot */}
-            {project.previewImage && (
+            {/* optional product / architecture screenshots */}
+            {(project.gallery?.length || project.previewImage) && (
+              <ProjectGallery
+                key={project.id}
+                title={project.title}
+                screens={
+                  project.gallery?.length
+                    ? project.gallery
+                    : [{ src: project.previewImage!, label: 'Platform Overview' }]
+                }
+              />
+            )}
+
+            {/* optional verified subscription plan quota table */}
+            {project.planTiers && project.planTiers.length > 0 && (
               <motion.section variants={block} className="mt-10">
-                <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Platform Showcase</h3>
-                <div className="overflow-hidden rounded-xl border border-white/10 bg-ink">
-                  <img
-                    src={project.previewImage}
-                    alt={`${project.title} preview`}
-                    loading="lazy"
-                    className="w-full object-cover"
-                  />
+                <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                  Subscription Tiers &amp; Monthly Quotas
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-white/10 bg-ink">
+                  <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-white/10 text-[11px] uppercase tracking-[0.18em] text-smoke">
+                        <th className="px-4 py-3 font-semibold">Plan</th>
+                        <th className="px-4 py-3 font-semibold">30-Day Price</th>
+                        <th className="px-4 py-3 text-right font-semibold">Resume Limit</th>
+                        <th className="px-4 py-3 text-right font-semibold">Interview Limit</th>
+                        <th className="px-4 py-3 text-right font-semibold">Agent / Job Matches</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/10">
+                      {project.planTiers.map((tier) => (
+                        <tr key={tier.code} className="text-bone/90">
+                          <td className="px-4 py-3 font-semibold text-bone">
+                            {tier.plan} <span className="ml-1.5 text-xs font-normal text-smoke">({tier.code})</span>
+                          </td>
+                          <td className="px-4 py-3 text-mist">{tier.priceInr}</td>
+                          <td className="px-4 py-3 text-right font-semibold tabular-nums">{tier.resumeLimit}</td>
+                          <td className="px-4 py-3 text-right font-semibold tabular-nums">{tier.interviewLimit}</td>
+                          <td className="px-4 py-3 text-right text-mist tabular-nums">
+                            {tier.agentMessages.toLocaleString()} / {tier.jobMatches}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </motion.section>
             )}
@@ -289,5 +324,47 @@ export default function ProjectModal({
         </motion.div>
       </div>
     </motion.div>
+  );
+}
+
+function ProjectGallery({ screens, title }: { screens: ProjectScreen[]; title: string }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = screens[activeIndex] ?? screens[0];
+
+  return (
+    <motion.section variants={block} className="mt-10">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+          Platform Showcase{screens.length > 1 ? ` · ${activeIndex + 1} / ${screens.length}` : ''}
+        </h3>
+        {screens.length > 1 && (
+          <div className="flex flex-wrap gap-1.5">
+            {screens.map((s, idx) => (
+              <button
+                key={s.src}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                  idx === activeIndex
+                    ? 'border-white/30 bg-white/15 text-bone'
+                    : 'border-white/10 bg-ink text-mist hover:border-white/20 hover:text-bone'
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-ink">
+        <img src={current.src} alt={`${title} — ${current.label}`} loading="lazy" className="w-full object-cover" />
+        {(current.caption || screens.length > 1) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-2.5 text-xs">
+            <span className="font-medium text-bone">{current.label}</span>
+            {current.caption && <span className="text-mist">{current.caption}</span>}
+          </div>
+        )}
+      </div>
+    </motion.section>
   );
 }
